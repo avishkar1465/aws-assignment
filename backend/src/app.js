@@ -7,7 +7,7 @@ const app = express();
 
 app.use(
   cors({
-    origin: "http://dogwalker.s3-website-us-east-1.amazonaws.com"
+    origin: process.env.CLIENT_URL || "http://dogwalker.s3-website-us-east-1.amazonaws.com"
   })
 );
 
