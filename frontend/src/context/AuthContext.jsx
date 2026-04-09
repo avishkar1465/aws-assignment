@@ -18,7 +18,7 @@ export const AuthProvider = ({ children }) => {
       return;
     }
 
-    apiRequest("/auth/me", {
+    apiRequest("/api/auth/me", {
       headers: {
         Authorization: `Bearer ${token}`
       }
@@ -44,7 +44,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const login = async (payload) => {
-    const data = await apiRequest("/auth/login", {
+    const data = await apiRequest("/api/auth/login", {
       method: "POST",
       body: JSON.stringify(payload)
     });
@@ -53,7 +53,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const signup = async (payload) => {
-    const data = await apiRequest("/auth/signup", {
+    const data = await apiRequest("/api/auth/signup", {
       method: "POST",
       body: JSON.stringify(payload)
     });
